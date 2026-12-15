@@ -1,0 +1,5 @@
+.env
+backups/
+*.bak*
+__pycache__/
+CLAUDE.md
