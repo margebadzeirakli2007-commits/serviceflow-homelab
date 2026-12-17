@@ -38,6 +38,17 @@ services:
     networks:
       - monitoring
     restart: unless-stopped
+  postgres-exporter:
+    image: quay.io/prometheuscommunity/postgres-exporter:v0.17.1
+    container_name: postgres-exporter
+    environment:
+      DATA_SOURCE_URI: db1:5432/labdb?sslmode=disable
+      DATA_SOURCE_USER: monitor
+      DATA_SOURCE_PASS: ${MONITOR_DB_PASSWORD}
+    networks:
+      - monitoring
+      - web1_backend
+    restart: unless-stopped
   grafana:
     image: grafana/grafana:12.1.0
     container_name: grafana
@@ -57,3 +68,5 @@ volumes:
 
 networks:
   monitoring:
+  web1_backend:
+    external: true
