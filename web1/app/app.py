@@ -33,12 +33,11 @@ def health():
 @app.route("/db")
 def db():
     try:
-        with get_db_connection() as conn:
-            with conn.cursor() as cur:
-                cur.execute("SELECT version();")
-                version = cur.fetchone()[0]
+        with get_db_connection() as conn, conn.cursor() as cur:
+            cur.execute("SELECT version();")
+            version = cur.fetchone()[0]
         return jsonify(db="ok", version=version), 200
-    except Exception as e:
+    except psycopg.Error as e:
         return jsonify(db="error", error=str(e)), 503
 
 
